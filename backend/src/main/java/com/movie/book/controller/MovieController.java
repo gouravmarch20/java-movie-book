@@ -18,22 +18,19 @@ public class MovieController {
     }
 
     @GetMapping
-    public List<MovieResponse> getAll() {
-        return movieService.findAll();
+    public List<MovieResponse> getAll(@RequestParam(required = false) String city) {
+        return movieService.findAll(city);
     }
 
-
-
-
     @GetMapping("/{id}")
-    public MovieResponse getById(@PathVariable Long id) {
-        return movieService.findById(id);
+    public MovieResponse getById(@PathVariable Long id, @RequestParam(required = false) String city) {
+        return movieService.findById(id , city);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public MovieResponse create(@Valid @RequestBody MovieRequest request) {
- 
+
         return movieService.create(request);
     }
 

@@ -20,7 +20,10 @@ public class TheatreController {
     public List<TheatreResponse> getAll(@RequestParam(required = false) String city) {
         return theatreService.findAll(city);
     }
-
+    @GetMapping("/cities")
+    public List<String> cities() {
+        return theatreService.cities();
+    }
     @GetMapping("/{id}")
     public TheatreResponse getById(@PathVariable Long id) {
         return theatreService.findById(id);

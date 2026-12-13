@@ -32,5 +32,7 @@ public class Show {
     private Integer availableSeats;
     @Column(nullable = false)
     private Boolean active = true;
+    @Column(nullable = false)
+    private String language;
 
 }

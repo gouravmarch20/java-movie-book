@@ -13,7 +13,7 @@ public record ShowSummaryResponse(
         LocalDateTime startsAt,
         LocalDateTime endsAt,
         BigDecimal ticketPrice,
-        Integer availableSeats) {
+        Integer availableSeats, String language) {
 
     public static ShowSummaryResponse from(Show show) {
         return new ShowSummaryResponse(
@@ -24,6 +24,6 @@ public record ShowSummaryResponse(
                 show.getStartsAt(),
                 show.getEndsAt(),
                 show.getTicketPrice(),
-                show.getAvailableSeats());
+                show.getAvailableSeats(), show.getLanguage());
     }
 }

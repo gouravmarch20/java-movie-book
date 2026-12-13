@@ -15,7 +15,8 @@ import com.movie.book.repository.TheatreRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import com.movie.book.specification.ShowSpecification;
+import org.springframework.data.jpa.domain.Specification;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -53,6 +54,10 @@ public class ShowService {
         show.setTotalSeats(totalSeats);
         show.setAvailableSeats(totalSeats);
         show.setActive(true);
+        show.setLanguage(
+                request.language() != null && !request.language().isBlank()
+                        ? request.language()
+                        : movie.getLanguage());
 
         Show saved = showRepository.save(show);
 
@@ -74,10 +79,26 @@ public class ShowService {
     }
 
     // ------------------------------------------------------------------ GET list
-    public List<ShowSummaryResponse> findAll(String city, LocalDate date) {
-        List<Show> shows = (city != null && !city.isBlank() && date != null)
-                ? showRepository.findByCityAndDate(city, date)
-                : showRepository.findAll();
+    public List<ShowSummaryResponse> findAll(Long movieId, String city, LocalDate date, String language) {
+        Specification<Show> spec = ShowSpecification.isActive();
+        // Add movieId filter if provided
+        if (movieId != null) {
+            spec = spec.and(ShowSpecification.hasMovieId(movieId));
+        }
+
+        // Add city filter if provided
+        if (city != null && !city.isBlank()) {
+            spec = spec.and(ShowSpecification.hasCity(city));
+        }
+
+        // Add date filter if provided
+        if (date != null) {
+            spec = spec.and(ShowSpecification.hasDate(date));
+        }
+        if (language != null && !language.isBlank())
+            spec = spec.and(ShowSpecification.hasLanguage(language));
+
+        List<Show> shows = showRepository.findAll(spec);
 
         return shows.stream()
                 .map(ShowSummaryResponse::from)

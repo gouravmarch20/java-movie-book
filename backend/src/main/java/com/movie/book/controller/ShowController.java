@@ -22,9 +22,11 @@ public class ShowController {
 
     @GetMapping
     public List<ShowSummaryResponse> getAll(
+            @RequestParam(required = false) Long movieId,
             @RequestParam(required = false) String city,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
-        return showService.findAll(city, date);
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+            @RequestParam(required = false) String language) {
+        return showService.findAll(movieId, city, date , language);
     }
 
     @GetMapping("/{id}")

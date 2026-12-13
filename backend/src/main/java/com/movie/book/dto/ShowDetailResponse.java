@@ -17,7 +17,7 @@ public record ShowDetailResponse(
         BigDecimal ticketPrice,
         Integer totalSeats,
         Integer availableSeats,
-        List<SeatResponse> seats) {
+        List<SeatResponse> seats, String language) {
 
     public static ShowDetailResponse from(Show show, List<ShowSeat> seats) {
         return new ShowDetailResponse(
@@ -30,6 +30,6 @@ public record ShowDetailResponse(
                 show.getTicketPrice(),
                 show.getTotalSeats(),
                 show.getAvailableSeats(),
-                seats.stream().map(SeatResponse::from).toList());
+                seats.stream().map(SeatResponse::from).toList(), show.getLanguage());
     }
 }

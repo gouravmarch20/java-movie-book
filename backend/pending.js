@@ -1,4 +1,31 @@
-I'll read the backend/pending.js file to see what features are pending and help you prioritize them for your movie booking system.Let me also check the project structure to better understand the context:Based on the pending.js file, here's the **priority-wise breakdown of pending features** for your movie booking system (like BookMyShow):
+I'll read the backend/pending.js file to see what features are pending and help you prioritize them for your movie booking system.
+
+// ============================================================
+// STATUS UPDATE (latest pass)
+// ============================================================
+// DONE (backend, browse-to-seatmap flow):
+// - Task 1: language column on shows + GET /shows?movieId&city&date&language filter.
+// - Task 2: GET /movies?city=... returns only movies with active shows in that city.
+// - Task 3: GET /movies/{id}?city=... returns the movie's languages (distinct show languages, city-scoped).
+// - Task 4: GET /theatres/cities returns the distinct cities with active shows.
+// - Task 6 (seed): Flyway-based dev seed — backend/src/main/resources/db/seed/V2__seed_dev_data.sql,
+//   active only in the dev profile (application-dev.yml). 5 cities / 3 theatres each, 8 movies,
+//   language-wise shows from today through the next 30 days, ~30% reserved seats per show.
+//   Teammates get the dataset by running the app once with the dev profile; see backend/SEED.md.
+//   ./backend/reseed-dev.sh re-bases the show dates on the current day.
+//
+// STILL PENDING (backend):
+// - Task 6 (Booking API): POST/GET/PUT /api/v1/bookings with seat locking + availability updates.
+// - Task 7 (profile bookings): GET /api/v1/customers/{id}/bookings.
+// - Task 10: GET /api/v1/customers/by-email/{email}.
+//
+// STILL PENDING (frontend): all pages of the flow (city select -> movies -> detail ->
+// showtimes grouped by theatre -> read-only seat map).
+
+// ============================================================
+// ORIGINAL BREAKDOWN
+// ============================================================
+Let me also check the project structure to better understand the context:Based on the pending.js file, here's the **priority-wise breakdown of pending features** for your movie booking system (like BookMyShow):
 
 ## 🔴 **HIGH PRIORITY (Core Functionality)**
 

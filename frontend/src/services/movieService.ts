@@ -2,22 +2,22 @@ import apiClient from '@/lib/api/client';
 import { MovieResponse, MovieRequest } from '@/types';
 
 /**
- * Get all movies from the backend
+ * Movies with active shows in the given city (all active movies when omitted).
  */
-export const getAllMovies = async (): Promise<MovieResponse[]> => {
-  return apiClient.get('/movies');
+export const getAllMovies = async (city?: string): Promise<MovieResponse[]> => {
+  const data = await apiClient.get('/movies', { params: { city } });
+  return data as unknown as MovieResponse[];
 };
 
 /**
- * Get a single movie by ID
+ * Movie detail; pass the city to get the movie's screened languages there.
  */
-export const getMovieById = async (id: number): Promise<MovieResponse> => {
-  return apiClient.get(`/movies/${id}`);
+export const getMovieById = async (id: number, city?: string): Promise<MovieResponse> => {
+  const data = await apiClient.get(`/movies/${id}`, { params: { city } });
+  return data as unknown as MovieResponse;
 };
 
-/**
- * Create a new movie
- */
 export const createMovie = async (data: MovieRequest): Promise<MovieResponse> => {
-  return apiClient.post('/movies', data);
+  const response = await apiClient.post('/movies', data);
+  return response as unknown as MovieResponse;
 };

@@ -8,8 +8,9 @@ export interface MovieResponse {
   description: string;
   posterUrl: string;
   trailerUrl: string;
+  /** Only populated by GET /movies/{id}?city=... — empty on the list endpoint. */
+  languages?: string[];
 }
-
 export interface MovieRequest {
   title: string;
   language: string;

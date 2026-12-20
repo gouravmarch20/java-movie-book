@@ -1,14 +1,12 @@
-import { useState } from 'react';
-import { MovieResponse, MovieRequest, ApiError } from '@/types';
-import { getAllMovies, getMovieById, createMovie } from '@/services';
+import { useCallback, useState } from 'react';
+import { MovieResponse, ApiError } from '@/types';
+import { getAllMovies } from '@/services';
 
 interface UseMoviesReturn {
   movies: MovieResponse[];
   loading: boolean;
   error: string | null;
-  fetchMovies: () => Promise<void>;
-  fetchMovie: (id: number) => Promise<MovieResponse | null>;
-  addMovie: (data: MovieRequest) => Promise<MovieResponse | null>;
+  fetchMovies: (city?: string) => Promise<void>;
 }
 
 export const useMovies = (): UseMoviesReturn => {
@@ -16,15 +14,11 @@ export const useMovies = (): UseMoviesReturn => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  /**
-   * Fetch all movies
-   */
-  const fetchMovies = async (): Promise<void> => {
+  const fetchMovies = useCallback(async (city?: string): Promise<void> => {
     setLoading(true);
     setError(null);
-    
     try {
-      const data = await getAllMovies();
+      const data = await getAllMovies(city);
       setMovies(data);
     } catch (err) {
       const apiError = err as ApiError;
@@ -33,53 +27,7 @@ export const useMovies = (): UseMoviesReturn => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  /**
-   * Fetch a single movie by ID
-   */
-  const fetchMovie = async (id: number): Promise<MovieResponse | null> => {
-    setLoading(true);
-    setError(null);
-    
-    try {
-      const data = await getMovieById(id);
-      return data;
-    } catch (err) {
-      const apiError = err as ApiError;
-      setError(apiError.message);
-      return null;
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  /**
-   * Create a new movie
-   */
-  const addMovie = async (data: MovieRequest): Promise<MovieResponse | null> => {
-    setLoading(true);
-    setError(null);
-    
-    try {
-      const newMovie = await createMovie(data);
-      setMovies((prev) => [...prev, newMovie]);
-      return newMovie;
-    } catch (err) {
-      const apiError = err as ApiError;
-      setError(apiError.message);
-      return null;
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return {
-    movies,
-    loading,
-    error,
-    fetchMovies,
-    fetchMovie,
-    addMovie,
-  };
+  return { movies, loading, error, fetchMovies };
 };

@@ -4,7 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "show_seats")
+@Table(name = "show_seats", uniqueConstraints = @UniqueConstraint(name = "uk_show_seat", columnNames = { "show_id",
+        "label" }))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -20,7 +21,7 @@ public class ShowSeat {
     private Show show;
 
     @Column(nullable = false)
-    private String label;           // e.g. "A1", "B3"
+    private String label; // e.g. "A1", "B3"
 
     @Column(nullable = false)
     private Boolean reserved = false;

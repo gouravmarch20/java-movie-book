@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
+// @AllArgsConstructor
 public class Show {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -34,5 +34,7 @@ public class Show {
     private Boolean active = true;
     @Column(nullable = false)
     private String language;
+    @Version
+    private Long version;
 
 }

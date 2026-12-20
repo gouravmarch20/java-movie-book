@@ -1,7 +1,9 @@
 package com.movie.book.controller;
 
+import com.movie.book.dto.BookingResponse;
 import com.movie.book.dto.CustomerRequest;
 import com.movie.book.dto.CustomerResponse;
+import com.movie.book.service.BookingService;
 import com.movie.book.service.CustomerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +18,7 @@ import java.util.List;
 public class CustomerController {
 
     private final CustomerService customerService;
+    private final BookingService  bookingService;
 
     @GetMapping
     public List<CustomerResponse> getAll() {
@@ -43,5 +46,11 @@ public class CustomerController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         customerService.delete(id);
+    }
+
+    // GET /api/v1/customers/{id}/bookings — booking history
+    @GetMapping("/{id}/bookings")
+    public List<BookingResponse> bookings(@PathVariable Long id) {
+        return bookingService.findByCustomer(id);
     }
 }

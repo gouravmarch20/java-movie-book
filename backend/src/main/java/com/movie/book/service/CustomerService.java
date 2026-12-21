@@ -71,7 +71,15 @@ public class CustomerService {
         return CustomerResponse.from(customerRepository.save(customer));
     }
 
-    // DELETE — soft delete
+    // GET by email
+    public CustomerResponse findByEmail(String email) {
+        return customerRepository.findByEmail(email.trim().toLowerCase())
+                .map(CustomerResponse::from)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Customer not found with email: " + email));
+    }
+
+    // soft delete
     public void delete(Long id) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(

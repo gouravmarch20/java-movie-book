@@ -42,6 +42,12 @@ public class CustomerController {
         return customerService.update(id, request);
     }
 
+    // GET /api/v1/customers/by-email/{email} — lookup by email
+    @GetMapping("/by-email/{email}")
+    public CustomerResponse getByEmail(@PathVariable String email) {
+        return customerService.findByEmail(email);
+    }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {

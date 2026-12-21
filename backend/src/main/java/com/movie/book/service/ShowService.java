@@ -79,6 +79,7 @@ public class ShowService {
     }
 
     // ------------------------------------------------------------------ GET list
+    @Transactional(readOnly = true)
     public List<ShowSummaryResponse> findAll(Long movieId, String city, LocalDate date, String language) {
         Specification<Show> spec = ShowSpecification.isActive();
         // Add movieId filter if provided

@@ -45,6 +45,16 @@ public class BookingService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Customer not found with id: " + request.customerId()));
 
+        // show must be active
+        if (!show.getActive()) {
+            throw new IllegalArgumentException("This show is no longer available");
+        }
+
+        // show must not have started yet
+        if (show.getStartsAt().isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("This show has already started");
+        }
+
         // normalize labels → uppercase + trim  e.g. " a1 " → "A1"
         List<String> labels = request.seatLabels().stream()
                 .map(l -> l.trim().toUpperCase(Locale.ROOT))

@@ -68,7 +68,7 @@ public class BookingExpiryJob {
                 );
 
         // step 4 — bulk UPDATE bookings status in one query
-        int expired = bookingRepository.bulkExpire(now);
+        int expired = bookingRepository.bulkExpire(BookingStatus.EXPIRED, BookingStatus.PENDING, now);
 
         log.info("Expiry job completed — {} booking(s) marked EXPIRED", expired);
     }

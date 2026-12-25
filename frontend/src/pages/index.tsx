@@ -3,11 +3,13 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useMovies } from '@/hooks';
 import { getCities } from '@/services';
+import { useProfile } from '@/context/ProfileContext';
 
 const CITY_STORAGE_KEY = 'mb-city';
 
 export default function Home(): ReactElement {
   const { movies, loading, error, fetchMovies } = useMovies();
+  const { profile, logout } = useProfile();
   const [cities, setCities] = useState<string[]>([]);
   const [city, setCity] = useState<string | null>(null);
 
@@ -43,9 +45,30 @@ export default function Home(): ReactElement {
     <main className="min-h-screen bg-zinc-50 px-6 py-12">
       <div className="mx-auto max-w-7xl">
         <header className="mb-8 flex flex-col items-center gap-4">
-          <h1 className="text-4xl font-semibold tracking-tight text-zinc-900">
-            Movie Booking
-          </h1>
+          <div className="flex w-full items-center justify-between">
+            <h1 className="text-4xl font-semibold tracking-tight text-zinc-900">
+              Movie Booking
+            </h1>
+            {profile && (
+              <div className="flex items-center gap-3">
+                <span className="text-sm text-zinc-600">
+                  Hi, <span className="font-medium text-zinc-900">{profile.name}</span>
+                </span>
+                <Link
+                  href="/profile"
+                  className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100"
+                >
+                  My Bookings
+                </Link>
+                <button
+                  onClick={logout}
+                  className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100"
+                >
+                  Logout
+                </button>
+              </div>
+            )}
+          </div>
           <p className="text-lg text-zinc-600">
             Pick a city, browse what&apos;s playing, and explore showtimes.
           </p>

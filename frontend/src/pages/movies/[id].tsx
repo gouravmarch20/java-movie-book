@@ -199,7 +199,7 @@ export default function MovieDetailPage(): ReactElement {
                   >
                     <span className="font-semibold">{showTime(show.startsAt)}</span>
                     <span className="ml-2 opacity-80">
-                      {show.language} · {rupeeFormat(Number(show.ticketPrice))} ·{' '}
+                      {show.language} · {rupeeFormat(show.ticketPrice)} ·{' '}
                       {show.availableSeats} left
                     </span>
                   </Link>

@@ -64,10 +64,9 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     // expiry job step 2 — bulk expire all stale bookings in one UPDATE
     @Modifying
-    @Query("""
-            UPDATE Booking b SET b.status = com.movie.book.enums.BookingStatus.EXPIRED
-            WHERE b.status = com.movie.book.enums.BookingStatus.PENDING
-            AND b.expiresAt < :now
-            """)
-    int bulkExpire(@Param("now") LocalDateTime now);
+    @Query("UPDATE Booking b SET b.status = :expired WHERE b.status = :pending AND b.expiresAt < :now")
+    int bulkExpire(
+            @Param("expired") BookingStatus expired,
+            @Param("pending") BookingStatus pending,
+            @Param("now") LocalDateTime now);
 }

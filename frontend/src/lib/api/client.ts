@@ -1,6 +1,5 @@
 import axios, { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 
-// Create axios instance with base configuration
 const apiClient = axios.create({
   baseURL: 'http://localhost:8080/api/v1',
   timeout: 10000,
@@ -10,11 +9,10 @@ const apiClient = axios.create({
   },
 });
 
-// Request interceptor - log outgoing requests
+// Request interceptor
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const timestamp = new Date().toISOString();
-    console.log(`[${timestamp}] ${config.method?.toUpperCase()} ${config.url}`);
+    console.log(`[REQ] ${config.method?.toUpperCase()} ${config.url}`);
     return config;
   },
   (error: AxiosError) => {
@@ -23,26 +21,26 @@ apiClient.interceptors.request.use(
   }
 );
 
-// Response interceptor - log responses and transform errors
+// Response interceptor
 apiClient.interceptors.response.use(
   (response: AxiosResponse) => {
-    const timestamp = new Date().toISOString();
-    console.log(`[${timestamp}] Response ${response.status} from ${response.config.url}`);
-    // Return just the data for cleaner consumption
+    console.log(`[RES] ${response.status} ${response.config.url}`);
     return response.data;
   },
-  (error: AxiosError<{ message?: string }>) => {
-    const timestamp = new Date().toISOString();
-    
-    // Transform error to consistent format
-    const transformedError = {
-      message: error.response?.data?.message || error.message || 'An unexpected error occurred',
-      status: error.response?.status,
-    };
-    
-    console.error(`[${timestamp}] Error ${transformedError.status || 'NETWORK'}:`, transformedError.message);
-    
-    return Promise.reject(transformedError);
+  (error: AxiosError<{ error?: string; message?: string }>) => {
+    // Backend returns { "error": "...", "status": 404 }
+    // so read "error" field first, then fall back to "message"
+    const message =
+      error.response?.data?.error ||
+      error.response?.data?.message ||
+      error.message ||
+      'An unexpected error occurred';
+
+    const status = error.response?.status;
+
+    console.error(`[ERR] ${status ?? 'NETWORK'}: ${message}`);
+
+    return Promise.reject({ message, status });
   }
 );
 
